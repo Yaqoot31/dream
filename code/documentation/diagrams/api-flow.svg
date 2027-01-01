@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 360" font-family="Plus Jakarta Sans, Arial, sans-serif">
+  <rect width="960" height="360" rx="16" fill="#f8fafc"/>
+  <text x="40" y="40" font-size="20" font-weight="700" fill="#0f172a">Rent Kr — Booking Escrow &amp; Real-Time API Flow</text>
+
+  <!-- Lifelines -->
+  <rect x="60" y="72" width="160" height="38" rx="8" fill="#0284c7"/>
+  <text x="140" y="96" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">Web / iOS / Android</text>
+  <line x1="140" y1="110" x2="140" y2="320" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="4 4"/>
+
+  <rect x="300" y="72" width="160" height="38" rx="8" fill="#0f172a"/>
+  <text x="380" y="96" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">REST API (Auth+RBAC)</text>
+  <line x1="380" y1="110" x2="380" y2="320" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="4 4"/>
+
+  <rect x="540" y="72" width="160" height="38" rx="8" fill="#2563eb"/>
+  <text x="620" y="96" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">Escrow Ledger DB</text>
+  <line x1="620" y1="110" x2="620" y2="320" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="4 4"/>
+
+  <rect x="760" y="72" width="150" height="38" rx="8" fill="#7c3aed"/>
+  <text x="835" y="96" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">WebSocket Hub</text>
+  <line x1="835" y1="110" x2="835" y2="320" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="4 4"/>
+
+  <!-- Sequence Messages -->
+  <line x1="140" y1="144" x2="375" y2="144" stroke="#0284c7" stroke-width="2"/>
+  <polygon points="370,139 380,144 370,149" fill="#0284c7"/>
+  <text x="260" y="136" text-anchor="middle" font-size="10" font-weight="600" fill="#0f172a">1. POST /api/bookings (Bearer Token)</text>
+
+  <line x1="380" y1="186" x2="615" y2="186" stroke="#2563eb" stroke-width="2"/>
+  <polygon points="610,181 620,186 610,191" fill="#2563eb"/>
+  <text x="500" y="178" text-anchor="middle" font-size="10" font-weight="600" fill="#0f172a">2. Atomic Hold: Balance → Escrow + Invoice</text>
+
+  <line x1="380" y1="228" x2="830" y2="228" stroke="#7c3aed" stroke-width="2"/>
+  <polygon points="825,223 835,228 825,233" fill="#7c3aed"/>
+  <text x="605" y="220" text-anchor="middle" font-size="10" font-weight="600" fill="#0f172a">3. Emit booking:created + notification + audit</text>
+
+  <line x1="835" y1="268" x2="145" y2="268" stroke="#7c3aed" stroke-width="2" stroke-dasharray="5 3"/>
+  <polygon points="150,263 140,268 150,273" fill="#7c3aed"/>
+  <text x="490" y="260" text-anchor="middle" font-size="10" font-weight="600" fill="#7c3aed">4. Live Push Update → Customer, Vendor &amp; Admin Dashboards</text>
+
+  <line x1="380" y1="306" x2="145" y2="306" stroke="#16a34a" stroke-width="2"/>
+  <polygon points="150,301 140,306 150,311" fill="#16a34a"/>
+  <text x="260" y="298" text-anchor="middle" font-size="10" font-weight="600" fill="#16a34a">5. 201 Created + RKR Invoice &amp; Wallet State</text>
+</svg>

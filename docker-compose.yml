@@ -1,0 +1,50 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: rentkr
+      POSTGRES_USER: rentkr_user
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?Set DB_PASSWORD in .env}
+    ports:
+      - "5432:5432"
+    volumes:
+      - rentkr_pgdata:/var/lib/postgresql/data
+
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+
+  laravel-api:
+    image: php:8.3-cli-alpine
+    working_dir: /var/www/html
+    volumes:
+      - ./backend-laravel:/var/www/html
+    environment:
+      DB_HOST: postgres
+      REDIS_HOST: redis
+      NODE_REALTIME_WEBHOOK_URL: http://node-realtime:3000/internal/events
+    ports:
+      - "8000:8000"
+    depends_on:
+      - postgres
+      - redis
+    command: php artisan serve --host=0.0.0.0 --port=8000
+
+  node-realtime:
+    image: node:22-alpine
+    working_dir: /app
+    volumes:
+      - ./:/app
+    environment:
+      NODE_ENV: production
+      PORT: 3000
+      LARAVEL_API_URL: http://laravel-api:8000/api/v1
+    ports:
+      - "3000:3000"
+    depends_on:
+      - redis
+    command: sh -c "npm ci && npm run build && npm run start"
+
+volumes:
+  rentkr_pgdata:

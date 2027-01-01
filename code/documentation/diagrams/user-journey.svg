@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 280" font-family="Plus Jakarta Sans, Arial, sans-serif">
+  <rect width="960" height="280" rx="16" fill="#f8fafc"/>
+  <text x="40" y="40" font-size="20" font-weight="700" fill="#0f172a">Rent Kr — End-to-End User Journey &amp; Trust Flowchart</text>
+
+  <rect x="40" y="96" width="150" height="88" rx="12" fill="#ffffff" stroke="#0284c7" stroke-width="2"/>
+  <text x="115" y="128" text-anchor="middle" font-size="13" font-weight="700" fill="#0284c7">01. Discover</text>
+  <text x="115" y="148" text-anchor="middle" font-size="10" fill="#334155">Filter 6 categories</text>
+  <text x="115" y="164" text-anchor="middle" font-size="10" fill="#334155">City &amp; currency view</text>
+
+  <polygon points="196,140 212,132 212,148" fill="#0284c7" transform="rotate(180 204 140)"/>
+
+  <rect x="222" y="96" width="150" height="88" rx="12" fill="#ffffff" stroke="#2563eb" stroke-width="2"/>
+  <text x="297" y="128" text-anchor="middle" font-size="13" font-weight="700" fill="#2563eb">02. Verify</text>
+  <text x="297" y="148" text-anchor="middle" font-size="10" fill="#334155">6-layer identity ID</text>
+  <text x="297" y="164" text-anchor="middle" font-size="10" fill="#334155">Trust Score 0–100</text>
+
+  <polygon points="378,140 394,132 394,148" fill="#2563eb" transform="rotate(180 386 140)"/>
+
+  <rect x="404" y="96" width="150" height="88" rx="12" fill="#ffffff" stroke="#7c3aed" stroke-width="2"/>
+  <text x="479" y="128" text-anchor="middle" font-size="13" font-weight="700" fill="#7c3aed">03. Connect</text>
+  <text x="479" y="148" text-anchor="middle" font-size="10" fill="#334155">Live WebSocket chat</text>
+  <text x="479" y="164" text-anchor="middle" font-size="10" fill="#334155">Direct with owner</text>
+
+  <polygon points="560,140 576,132 576,148" fill="#7c3aed" transform="rotate(180 568 140)"/>
+
+  <rect x="586" y="96" width="150" height="88" rx="12" fill="#ffffff" stroke="#0f172a" stroke-width="2"/>
+  <text x="661" y="128" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">04. Escrow Book</text>
+  <text x="661" y="148" text-anchor="middle" font-size="10" fill="#334155">Auto RKR invoice</text>
+  <text x="661" y="164" text-anchor="middle" font-size="10" fill="#334155">7-day trial credit</text>
+
+  <polygon points="742,140 758,132 758,148" fill="#16a34a" transform="rotate(180 750 140)"/>
+
+  <rect x="768" y="96" width="150" height="88" rx="12" fill="#16a34a"/>
+  <text x="843" y="128" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">05. Handover</text>
+  <text x="843" y="148" text-anchor="middle" font-size="10" fill="#ecfdf5">Release escrow OR</text>
+  <text x="843" y="164" text-anchor="middle" font-size="10" fill="#ecfdf5">48-hr dispute SLA</text>
+
+  <text x="480" y="232" text-anchor="middle" font-size="11" fill="#475569">Every step emits a traceable event into the Audit Log, Notification Center, and Vendor/Customer Wallet Ledger.</text>
+</svg>
