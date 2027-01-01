@@ -73,7 +73,7 @@ export function AdminV4Panels({
     try {
       const res = await apiRequest<{ fxState: FxState }>('/api/pricing/rates/refresh', { method: 'POST' });
       setFxState(res.fxState);
-      onToast(`FX rates updated (${res.fxState.sourceLabel}).`);
+      onToast(`FX rates updated (${res.fxState.providerLabel}).`);
       onRefreshParent();
     } catch (err) {
       onToast((err as Error).message);
@@ -157,8 +157,8 @@ export function AdminV4Panels({
         {fxState && (
           <div className="rk-surface rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3 text-xs">
             <div>
-              <div className="font-bold">Exchange Rate Source: <span className="text-sky-600 dark:text-sky-400">{fxState.sourceLabel}</span></div>
-              <div className="text-slate-500 mt-0.5">Last checked: {new Date(fxState.fetchedAt).toLocaleString()}</div>
+              <div className="font-bold">Exchange Rate Source: <span className="text-sky-600 dark:text-sky-400">{fxState.providerLabel}</span></div>
+              <div className="text-slate-500 mt-0.5">Last checked: {new Date(fxState.lastUpdatedAt).toLocaleString()}</div>
             </div>
             <button type="button" onClick={refreshFx} className="rk-btn-primary text-xs px-3 py-1.5">
               <RefreshCw className="w-3.5 h-3.5" /> Refresh Live FX

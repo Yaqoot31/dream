@@ -502,7 +502,7 @@ export function WebAppView({
                 ))}
               </select>
               {fxState && (
-                <span className="hidden xl:inline text-[10px] text-slate-400" title={fxState.sourceLabel}>
+                <span className="hidden xl:inline text-[10px] text-slate-400" title={fxState.providerLabel}>
                   ({fxState.source === 'live_api' ? 'Live FX' : 'Ref FX'})
                 </span>
               )}
@@ -729,14 +729,28 @@ export function WebAppView({
                       </p>
                       {item.tags && item.tags.length > 0 && (
                         <div className="flex flex-wrap gap-1 mb-2">
-                          {item.tags.slice(0, 2).map((tg) => (
-                            <span
-                              key={tg}
-                              className="text-[10px] font-semibold px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300"
-                            >
-                              {tg}
-                            </span>
-                          ))}
+                          {item.tags.slice(0, 2).map((tg) => {
+                            const toneClass =
+                              tg.tone === 'emerald'
+                                ? 'bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300'
+                                : tg.tone === 'sky'
+                                ? 'bg-sky-50 dark:bg-sky-950/60 text-sky-700 dark:text-sky-300'
+                                : tg.tone === 'amber'
+                                ? 'bg-amber-50 dark:bg-amber-950/60 text-amber-700 dark:text-amber-300'
+                                : tg.tone === 'rose'
+                                ? 'bg-rose-50 dark:bg-rose-950/60 text-rose-700 dark:text-rose-300'
+                                : tg.tone === 'violet'
+                                ? 'bg-violet-50 dark:bg-violet-950/60 text-violet-700 dark:text-violet-300'
+                                : 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300';
+                            return (
+                              <span
+                                key={tg.label}
+                                className={`text-[10px] font-semibold px-1.5 py-0.5 rounded ${toneClass}`}
+                              >
+                                {tg.label}
+                              </span>
+                            );
+                          })}
                         </div>
                       )}
                       {item.requiresPrescription && (

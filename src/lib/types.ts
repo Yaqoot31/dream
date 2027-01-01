@@ -143,18 +143,21 @@ export interface Listing {
   updatedAt: string;
 }
 
-export type SmartTag =
-  | 'Best Deal'
-  | 'Special Offer'
-  | 'Limited-Time Offer'
-  | 'Popular Choice'
-  | 'Newly Added'
-  | 'Verified Provider'
-  | 'Premium Service'
-  | 'Corporate Discount'
-  | 'Available Now'
-  | 'Recommended'
-  | 'Discount Available';
+export interface SmartTag {
+  label:
+    | 'Best Deal'
+    | 'Special Offer'
+    | 'Limited-Time Offer'
+    | 'Popular Choice'
+    | 'Newly Added'
+    | 'Verified Provider'
+    | 'Premium Service'
+    | 'Corporate Discount'
+    | 'Available Now'
+    | 'Recommended'
+    | 'Discount Available';
+  tone: 'emerald' | 'sky' | 'amber' | 'rose' | 'violet' | 'slate';
+}
 
 export interface CountryProfile {
   code: string;
@@ -171,13 +174,11 @@ export interface CountryProfile {
 }
 
 export interface FxState {
-  baseCurrency: 'PKR';
+  base: 'PKR';
   ratesFromPkr: Record<CurrencyCode, number>;
   source: 'live_api' | 'reference_fallback';
-  sourceLabel: string;
-  fetchedAt: string;
-  nextRefreshAfter: string;
-  lastError?: string;
+  providerLabel: string;
+  lastUpdatedAt: string;
 }
 
 export interface Deal {
