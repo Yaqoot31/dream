@@ -1,61 +1,58 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 520" font-family="Plus Jakarta Sans, Arial, sans-serif">
-  <rect width="960" height="520" rx="16" fill="#f8fafc"/>
-  <text x="40" y="42" font-size="20" font-weight="700" fill="#0f172a">Rent Kr — Dual-Backend System Architecture</text>
-  <text x="40" y="64" font-size="12" fill="#475569">Four client surfaces unified behind API Gateway, Laravel 11 Core API, Node.js WebSocket Hub, and PostgreSQL / Redis</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 560" width="960" height="560" font-family="Inter, Arial, sans-serif">
+  <rect width="960" height="560" fill="#F8FAFC"/>
+  <text x="40" y="42" font-size="22" font-weight="800" fill="#0B1220">Rent Kr — Modular Monolith Architecture (v3.0)</text>
+  <text x="40" y="64" font-size="12" fill="#475569">One cohesive platform hosting 13 marketplace verticals, shared services, and installable Mobile PWA</text>
 
-  <!-- Client Tier -->
-  <rect x="40" y="96" width="880" height="104" rx="12" fill="#eff6ff" stroke="#bfdbfe"/>
-  <text x="58" y="118" font-size="11" font-weight="700" fill="#1d4ed8">CLIENT TIER — CROSS-PLATFORM SURFACES</text>
-  <rect x="60" y="130" width="190" height="54" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
-  <text x="155" y="153" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">Web Application</text>
-  <text x="155" y="170" text-anchor="middle" font-size="10" fill="#64748b">Customer &amp; Vendor Portals</text>
-  <rect x="275" y="130" width="190" height="54" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
-  <text x="370" y="153" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">iOS App (Cupertino)</text>
-  <text x="370" y="170" text-anchor="middle" font-size="10" fill="#64748b">Safe-Area · Bottom Sheets</text>
-  <rect x="490" y="130" width="190" height="54" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
-  <text x="585" y="153" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">Android App (M3)</text>
-  <text x="585" y="170" text-anchor="middle" font-size="10" fill="#64748b">Search Pill · Tonal Cards</text>
-  <rect x="705" y="130" width="195" height="54" rx="8" fill="#0f172a"/>
-  <text x="802" y="153" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">Admin Governance</text>
-  <text x="802" y="170" text-anchor="middle" font-size="10" fill="#94a3b8">RBAC · Audit · Config</text>
+  <!-- Frontend Tier -->
+  <rect x="40" y="88" width="880" height="82" rx="12" fill="#EFF6FF" stroke="#0284C7" stroke-width="1.8"/>
+  <text x="58" y="110" font-size="11" font-weight="700" fill="#0284C7">FRONTEND APPLICATIONS</text>
+  <rect x="58" y="120" width="198" height="38" rx="8" fill="#FFFFFF" stroke="#93C5FD"/>
+  <text x="157" y="143" text-anchor="middle" font-size="12" font-weight="700" fill="#0B1220">Web Marketplace &amp; PDP</text>
+  <rect x="272" y="120" width="198" height="38" rx="8" fill="#FFFFFF" stroke="#93C5FD"/>
+  <text x="371" y="143" text-anchor="middle" font-size="12" font-weight="700" fill="#0B1220">Installable Mobile PWA</text>
+  <rect x="486" y="120" width="198" height="38" rx="8" fill="#FFFFFF" stroke="#C4B5FD"/>
+  <text x="585" y="143" text-anchor="middle" font-size="12" font-weight="700" fill="#0B1220">Admin Portal (8 Roles)</text>
+  <rect x="700" y="120" width="202" height="38" rx="8" fill="#FFFFFF" stroke="#6EE7B7"/>
+  <text x="801" y="143" text-anchor="middle" font-size="12" font-weight="700" fill="#0B1220">Provider / Vendor Portal</text>
 
-  <!-- Connectors Down -->
-  <line x1="270" y1="200" x2="270" y2="246" stroke="#0284c7" stroke-width="2"/>
-  <polygon points="264,242 276,242 270,252" fill="#0284c7"/>
-  <line x1="690" y1="200" x2="690" y2="246" stroke="#7c3aed" stroke-width="2"/>
-  <polygon points="684,242 696,242 690,252" fill="#7c3aed"/>
+  <!-- Arrow -->
+  <line x1="480" y1="170" x2="480" y2="192" stroke="#0284C7" stroke-width="2"/>
 
-  <!-- Backend Tier -->
-  <rect x="40" y="252" width="420" height="122" rx="12" fill="#ffffff" stroke="#0284c7" stroke-width="1.5"/>
-  <text x="60" y="278" font-size="13" font-weight="700" fill="#0284c7">LARAVEL 11 CORE API (Port 8000)</text>
-  <text x="60" y="299" font-size="11" fill="#334155">• Sanctum Auth &amp; RoleMiddleware (RBAC)</text>
-  <text x="60" y="317" font-size="11" fill="#334155">• Atomic Escrow Wallet &amp; Booking Transactions</text>
-  <text x="60" y="335" font-size="11" fill="#334155">• Listings Moderation, Invoices &amp; Admin APIs</text>
-  <text x="60" y="353" font-size="11" fill="#334155">• Signed RealtimeBridge Webhooks → Node.js</text>
+  <!-- API Gateway -->
+  <rect x="40" y="192" width="880" height="58" rx="12" fill="#0F172A"/>
+  <text x="58" y="216" font-size="11" font-weight="700" fill="#38BDF8">API GATEWAY &amp; AUTHENTICATION (/api/v1/* + /api/* + /ws)</text>
+  <text x="58" y="235" font-size="12" fill="#E2E8F0">Input Validation  •  scrypt + HMAC-SHA256 Sessions  •  8-Role RBAC (11 Perms)  •  Sliding-Window Rate Limiting</text>
 
-  <rect x="500" y="252" width="420" height="122" rx="12" fill="#ffffff" stroke="#7c3aed" stroke-width="1.5"/>
-  <text x="520" y="278" font-size="13" font-weight="700" fill="#7c3aed">NODE.JS + WEBSOCKET HUB (Port 3000)</text>
-  <text x="520" y="299" font-size="11" fill="#334155">• Live /ws Server: Chat, Presence, Notifications</text>
-  <text x="520" y="317" font-size="11" fill="#334155">• Idempotent Event Broadcasts (No Duplication)</text>
-  <text x="520" y="335" font-size="11" fill="#334155">• Real-Time Admin Audit &amp; Config Sync</text>
-  <text x="520" y="353" font-size="11" fill="#334155">• Serves Preview REST API &amp; Vector PDF Docs</text>
+  <!-- Arrow -->
+  <line x1="480" y1="250" x2="480" y2="270" stroke="#7C3AED" stroke-width="2"/>
 
-  <!-- Webhook arrow -->
-  <line x1="460" y1="313" x2="500" y2="313" stroke="#334155" stroke-width="2" stroke-dasharray="4 3"/>
-  <polygon points="494,308 504,313 494,318" fill="#334155"/>
+  <!-- 13 Verticals -->
+  <rect x="40" y="270" width="880" height="106" rx="12" fill="#F5F3FF" stroke="#7C3AED" stroke-width="1.8"/>
+  <text x="58" y="292" font-size="11" font-weight="700" fill="#7C3AED">13 DEDICATED MARKETPLACE VERTICAL MODULES (/marketplace/:vertical)</text>
+  <g font-size="11" font-weight="700" fill="#1E293B" text-anchor="middle">
+    <rect x="58" y="302" width="116" height="28" rx="6" fill="#FFFFFF" stroke="#DDD6FE"/><text x="116" y="320">1. Property</text>
+    <rect x="182" y="302" width="116" height="28" rx="6" fill="#FFFFFF" stroke="#DDD6FE"/><text x="240" y="320">2. Vehicles</text>
+    <rect x="306" y="302" width="116" height="28" rx="6" fill="#FFFFFF" stroke="#DDD6FE"/><text x="364" y="320">3. Grocery</text>
+    <rect x="430" y="302" width="116" height="28" rx="6" fill="#FFFFFF" stroke="#DDD6FE"/><text x="488" y="320">4. Food</text>
+    <rect x="554" y="302" width="116" height="28" rx="6" fill="#FFFFFF" stroke="#FECDD3"/><text x="612" y="320">5. Pharmacy</text>
+    <rect x="678" y="302" width="116" height="28" rx="6" fill="#FFFFFF" stroke="#DDD6FE"/><text x="736" y="320">6. Fashion</text>
+    <rect x="802" y="302" width="100" height="28" rx="6" fill="#FFFFFF" stroke="#DDD6FE"/><text x="852" y="320">7. Tech</text>
 
-  <!-- Data Tier -->
-  <line x1="250" y1="374" x2="250" y2="412" stroke="#475569" stroke-width="2"/>
-  <line x1="710" y1="374" x2="710" y2="412" stroke="#475569" stroke-width="2"/>
-  <rect x="40" y="412" width="280" height="72" rx="10" fill="#0f172a"/>
-  <text x="180" y="443" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">PostgreSQL 16</text>
-  <text x="180" y="462" text-anchor="middle" font-size="10" fill="#cbd5e1">Users · Listings · Bookings · Escrow · Audits</text>
+    <rect x="58" y="338" width="134" height="28" rx="6" fill="#FFFFFF" stroke="#DDD6FE"/><text x="125" y="356">8. Equipment</text>
+    <rect x="200" y="338" width="134" height="28" rx="6" fill="#FFFFFF" stroke="#DDD6FE"/><text x="267" y="356">9. Education</text>
+    <rect x="342" y="338" width="134" height="28" rx="6" fill="#FFFFFF" stroke="#DDD6FE"/><text x="409" y="356">10. Workers</text>
+    <rect x="484" y="338" width="134" height="28" rx="6" fill="#FFFFFF" stroke="#DDD6FE"/><text x="551" y="356">11. Logistics</text>
+    <rect x="626" y="338" width="134" height="28" rx="6" fill="#FFFFFF" stroke="#DDD6FE"/><text x="693" y="356">12. Travel</text>
+    <rect x="768" y="338" width="134" height="28" rx="6" fill="#FFFFFF" stroke="#DDD6FE"/><text x="835" y="356">13. Local Services</text>
+  </g>
 
-  <rect x="340" y="412" width="280" height="72" rx="10" fill="#1e293b"/>
-  <text x="480" y="443" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">Redis 7 Pub/Sub &amp; Cache</text>
-  <text x="480" y="462" text-anchor="middle" font-size="10" fill="#cbd5e1">WS Scaling · Queues · Rate Limits</text>
+  <!-- Shared Services -->
+  <rect x="40" y="394" width="880" height="62" rx="12" fill="#ECFDF5" stroke="#059669" stroke-width="1.8"/>
+  <text x="58" y="416" font-size="11" font-weight="700" fill="#059669">SHARED BUSINESS SERVICES</text>
+  <text x="58" y="437" font-size="12" font-weight="600" fill="#064E3B">Payments &amp; Escrow  •  Live FX &amp; Taxes  •  Consent Tracking  •  Deals &amp; 6 Sample Banks  •  Locked Invoices  •  Verified Reviews  •  Support &amp; Rule-Based Assistant  •  Unique Media (544)</text>
 
-  <rect x="640" y="412" width="280" height="72" rx="10" fill="#334155"/>
-  <text x="780" y="443" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">External Integrations</text>
-  <text x="780" y="462" text-anchor="middle" font-size="10" fill="#e2e8f0">Payments · SMS OTP · SMTP · Maps</text>
+  <!-- Infrastructure -->
+  <rect x="40" y="474" width="880" height="62" rx="12" fill="#F1F5F9" stroke="#64748B" stroke-width="1.5"/>
+  <text x="58" y="496" font-size="11" font-weight="700" fill="#334155">INFRASTRUCTURE (PREVIEW LIVE vs. PRODUCTION TARGET)</text>
+  <text x="58" y="517" font-size="12" fill="#334155">Preview: Node.js 22 + Express 5 + WebSocket + Atomic JSON Store v4   |   Production: PostgreSQL 16 + Redis 7 + AWS S3 + TLS + Monitoring + Automated Backups</text>
 </svg>

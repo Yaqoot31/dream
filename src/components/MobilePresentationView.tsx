@@ -14,6 +14,7 @@ import {
   Wifi,
 } from 'lucide-react';
 import { CategoryIcon, RentKrAppIcon } from './BrandLogo';
+import { PWAInstallButton } from './PWAInstallButton';
 import { CATEGORIES, type PlatformMode } from '@/lib/types';
 
 interface PresentationProps {
@@ -34,17 +35,20 @@ const DECORATIVE_APPS = [
 export function MobilePresentationView({ unreadCount, onLaunchPlatform }: PresentationProps) {
   return (
     <div className="rk-container py-10 lg:py-14 space-y-14">
-      <div className="max-w-2xl">
-        <p className="text-xs font-semibold text-sky-700 dark:text-sky-400 mb-2">
-          Mobile Presentation Mode
-        </p>
-        <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white mb-3">
-          Rent Kr across iOS &amp; Android Home Screens
-        </h2>
-        <p className="text-sm sm:text-base text-slate-600 dark:text-slate-300">
-          Tap the official <strong>Rent Kr</strong> app icon on either device to launch straight
-          into that platform&apos;s native-style interactive application.
-        </p>
+      <div className="flex flex-wrap items-end justify-between gap-4">
+        <div className="max-w-2xl">
+          <p className="text-xs font-semibold text-sky-700 dark:text-sky-400 mb-2">
+            Mobile Presentation Mode • Installable PWA
+          </p>
+          <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white mb-3">
+            Rent Kr across iOS &amp; Android Home Screens
+          </h2>
+          <p className="text-sm sm:text-base text-slate-600 dark:text-slate-300">
+            Tap the official <strong>Rent Kr</strong> app icon on either device to launch straight
+            into that platform&apos;s native-style interactive application, or install the live PWA directly on your device.
+          </p>
+        </div>
+        <PWAInstallButton />
       </div>
 
       {/* Dual Device Mockups */}

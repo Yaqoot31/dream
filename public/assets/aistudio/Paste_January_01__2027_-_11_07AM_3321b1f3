@@ -1,0 +1,1189 @@
+# MASTER DEVELOPMENT PROMPT
+# International Super App — Complete Marketplace, Management & Backend Ecosystem
+
+**Project Objective:** Transform the existing website into a fully functional, internationally scalable super app covering 13 business verticals, with complete category-specific interfaces, realistic demonstration data, backend architecture, financial operations, live tracking, customer support, and administrative management.
+
+## 1. Core Development Requirements
+
+Upgrade the existing application without removing its existing features, content, branding, or functionality.
+
+The platform must support:
+
+- Rent
+- Book
+- Buy
+- Sell
+- Hire
+- Deliver
+- Track
+- Manage
+- Pay
+- Earn
+- Discover deals
+
+Every category must have its own complete working interface.
+
+**Critical requirement:** Clicking any category, listing, card, button, Explore section, dashboard option, or management module must open its respective dedicated page or functional interface.
+
+Do not create a website where buttons simply look functional. Every visible action must have an implemented behavior.
+
+---
+
+# 2. Complete 13-Vertical Marketplace Architecture
+
+Create 13 independent but interconnected business verticals.
+
+Each vertical must have its own:
+- Landing page.
+- Category navigation.
+- Subcategories.
+- Search and filtering.
+- Unique image assets.
+- Listing cards.
+- Listing detail pages.
+- Pricing and currency.
+- Availability management.
+- Booking or purchasing workflow.
+- Checkout.
+- Transaction history.
+- Reviews and ratings.
+- Notifications.
+- Support options.
+- Relevant analytics.
+- Administrative controls.
+
+## Vertical 01 — Property & Real Estate
+
+<escape>Categories:</escape>
+- Houses and apartments.
+- Residential rentals.
+- Commercial properties.
+- Offices and coworking spaces.
+- Shops and retail units.
+- Land and plots.
+- Student accommodation.
+- Vacation rentals.
+- Shared rooms.
+- Short-term stays.
+- Event and meeting spaces.
+
+**Functional features:**
+- Property listing creation.
+- Property photographs and galleries.
+- Virtual property tours.
+- Rent and sale pricing.
+- Monthly, weekly, and daily rental options.
+- Location-based property search.
+- Map integration.
+- Property availability calendar.
+- Booking requests.
+- Landlord and tenant profiles.
+- Verified ownership documentation.
+- Rental agreements and digital documents.
+- Deposit and payment tracking.
+- Property maintenance requests.
+- Tenant communication.
+- Property management dashboard.
+
+Every property must have its own photographs, description, location, pricing, facilities, availability, and verification status.
+
+## Vertical 02 — Cars, Vehicles & Transportation
+
+Categories:
+- Cars.
+- Motorcycles.
+- Electric vehicles.
+- Luxury vehicles.
+- Commercial vehicles.
+- Trucks.
+- Vans.
+- Buses.
+- Vehicle accessories.
+- Car rentals.
+- Chauffeur services.
+- Taxi services.
+- Airport transfers.
+
+Functional features:
+- Vehicle catalogue.
+- Individual vehicle profiles.
+- Unique vehicle photographs.
+- Brand, model, year, and specifications.
+- Rental and purchasing prices.
+- Hourly, daily, and weekly rental.
+- Vehicle availability calendar.
+- Driver information.
+- Pickup and drop-off locations.
+- Booking and reservation system.
+- Vehicle inspection records.
+- Insurance documentation.
+- Mileage information.
+- Live trip tracking.
+- Booking cancellation.
+- Payment and refund management.
+- Customer reviews.
+
+When a user opens Cars, show a dedicated vehicle marketplace with vehicle-specific filters, images, specifications, pricing, and booking options.
+
+## Vertical 03 — Grocery & Supermarket
+
+Categories:
+- Fresh fruits.
+- Vegetables.
+- Dairy.
+- Meat and poultry.
+- Seafood.
+- Rice and grains.
+- Bakery essentials.
+- Beverages.
+- Snacks.
+- Frozen products.
+- Household essentials.
+- Cleaning supplies.
+
+Functional features:
+- Individual product pages.
+- Product photographs.
+- Weight and quantity selection.
+- Inventory management.
+- Store availability.
+- Shopping cart.
+- Wishlist.
+- Delivery scheduling.
+- Store pickup.
+- Substitution preferences.
+- Order tracking.
+- Delivery charges.
+- Discounts and bundles.
+- Digital receipts.
+
+## Vertical 04 — Bakery, Food & Restaurants
+
+Categories:
+- Cakes.
+- Pastries.
+- Bread.
+- Cookies.
+- Desserts.
+- Pizza.
+- Fast food.
+- Restaurants.
+- Cafes.
+- Catering.
+- Custom orders.
+- Event food packages.
+
+Functional features:
+- Unique food photography.
+- Restaurant profiles.
+- Menus and ingredient information.
+- Customization options.
+- Portion and size selection.
+- Preorders.
+- Delivery and pickup.
+- Table reservations.
+- Order status.
+- Restaurant availability.
+- Reviews and ratings.
+- Special offers.
+- Restaurant owner dashboard.
+
+## Vertical 05 — Pharmacy & Healthcare Marketplace
+
+Categories:
+- General pharmacy products.
+- Personal care.
+- First-aid essentials.
+- Medical equipment.
+- Health accessories.
+- Wellness products.
+- Medical supplies.
+- Healthcare service directories.
+
+Functional features:
+- Product catalogue.
+- Verified pharmacy profiles.
+- Product availability.
+- Prescription-required product verification where applicable.
+- Pharmacist contact information.
+- Delivery availability.
+- Secure order records.
+- Product descriptions and usage information.
+- Refund and complaint workflows.
+
+Implement applicable country-specific healthcare regulations and age restrictions. Do not allow restricted products to be purchased without the required verification.
+
+## Vertical 06 — Fashion, Clothing & Lifestyle
+
+Categories:
+- Men's fashion.
+- Women's fashion.
+- Children's fashion.
+- Shoes.
+- Bags.
+- Watches.
+- Accessories.
+- Sportswear.
+- Traditional clothing.
+- Beauty and personal care.
+
+Functional features:
+- Unique product photographs.
+- Size and color selection.
+- Size guides.
+- Product variants.
+- Inventory.
+- Brand information.
+- Shopping cart.
+- Orders and returns.
+- Discounts.
+- Wishlist.
+- Reviews.
+- Seller dashboard.
+
+## Vertical 07 — Technology, Electronics & Gadgets
+
+Categories:
+- Smartphones.
+- Laptops.
+- Desktop computers.
+- Tablets.
+- Monitors.
+- Gaming equipment.
+- Cameras.
+- Smart devices.
+- Networking equipment.
+- Accessories.
+- Computer components.
+- Office electronics.
+
+Functional features:
+- Detailed technical specifications.
+- Brand and model comparisons.
+- Product images.
+- New and used condition.
+- Warranty details.
+- Seller verification.
+- Inventory.
+- Shopping cart.
+- Checkout.
+- Delivery tracking.
+- Product support.
+- Returns and refunds.
+
+## Vertical 08 — Tools, Equipment & Machinery
+
+Categories:
+- Construction tools.
+- Power tools.
+- Gardening equipment.
+- Industrial machinery.
+- Cleaning equipment.
+- Workshop equipment.
+- Photography equipment.
+- Event equipment.
+- Office equipment.
+- Heavy machinery.
+
+Functional features:
+- Buy, sell, and rent options.
+- Hourly and daily rental.
+- Equipment specifications.
+- Availability calendars.
+- Rental deposits.
+- Pickup and delivery.
+- Inspection records.
+- Maintenance status.
+- Rental agreements.
+- Return tracking.
+- Damage reporting.
+
+## Vertical 09 — Student Hubs & Education
+
+Categories:
+- Student accommodation.
+- Study rooms.
+- Libraries.
+- Educational equipment.
+- Books.
+- Stationery.
+- Tutoring.
+- Online courses.
+- Training centers.
+- Study groups.
+- Student services.
+
+Functional features:
+- Student profiles.
+- Educational listings.
+- Course information.
+- Booking and enrollment.
+- Study space reservations.
+- Tutor profiles.
+- Ratings.
+- Student discounts.
+- Educational resources.
+- Student community support.
+
+## Vertical 10 — Workers, Freelancers & Professional Services
+
+Categories:
+- Electricians.
+- Plumbers.
+- Carpenters.
+- Mechanics.
+- Cleaning professionals.
+- Technicians.
+- IT professionals.
+- Designers.
+- Developers.
+- Delivery workers.
+- Moving services.
+- Event staff.
+- Skilled contractors.
+
+Functional features:
+- Worker profiles.
+- Skills and experience.
+- Portfolio.
+- Identity and qualification verification.
+- Hourly and project-based pricing.
+- Job posting.
+- Hiring requests.
+- Scheduling.
+- Work progress tracking.
+- Customer messaging.
+- Ratings and reviews.
+- Invoices.
+- Earnings dashboard.
+- Dispute management.
+
+## Vertical 11 — Delivery, Logistics & Moving
+
+Categories:
+- Grocery delivery.
+- Food delivery.
+- Parcel delivery.
+- Same-day delivery.
+- Courier services.
+- Furniture transportation.
+- Moving services.
+- Commercial logistics.
+- Business deliveries.
+
+Functional features:
+- Delivery booking.
+- Pickup and drop-off.
+- Package details.
+- Delivery vehicle selection.
+- Route planning.
+- Driver assignment.
+- Live tracking.
+- Delivery estimates.
+- Proof of delivery.
+- Delivery notifications.
+- Delivery pricing.
+- Business shipment dashboard.
+
+## Vertical 12 — Travel, Events & Experiences
+
+Categories:
+- Hotels.
+- Guest houses.
+- Holiday accommodation.
+- Tours.
+- Tourist activities.
+- Event venues.
+- Meeting rooms.
+- Conference spaces.
+- Party equipment.
+- Event services.
+- Travel-related services.
+
+Functional features:
+- Availability calendars.
+- Booking requests.
+- Location maps.
+- Pricing.
+- Reservation confirmation.
+- Cancellation policies.
+- Digital tickets where applicable.
+- Event scheduling.
+- Reviews.
+- Provider dashboards.
+
+## Vertical 13 — Local Services, Community & Business Deals
+
+Categories:
+- Local shops.
+- Business directories.
+- Corporate services.
+- Repair services.
+- Home services.
+- Community listings.
+- Business partnerships.
+- Special offers.
+- Loyalty programs.
+- Local promotions.
+- Corporate discounts.
+
+Functional features:
+- Business profiles.
+- Location-based discovery.
+- Service listings.
+- Coupons.
+- Promotional campaigns.
+- Partner verification.
+- Business analytics.
+- Customer reviews.
+- Loyalty rewards.
+- Deal redemption.
+- Partnership management.
+
+---
+
+# 3. Mandatory Category Navigation & Interactive Experience
+
+This is one of the most important requirements.
+
+Implement a complete navigation architecture.
+
+### Example: Cars
+
+When the user clicks:
+
+Homepage → Explore Marketplace → Vehicles → Cars
+
+The application must open:
+
+`/marketplace/vehicles/cars`
+
+The page should contain:
+- Cars landing page.
+- Featured vehicles.
+- All available vehicles.
+- Car brands.
+- Models.
+- Rental and sale filters.
+- Location filters.
+- Price filters.
+- Availability.
+- Vehicle images.
+- Vehicle specifications.
+- Individual car detail pages.
+- Booking and checkout.
+
+When the user clicks an individual car, open its dedicated detail page.
+
+The same architecture must work for all 13 verticals.
+
+### Example: Admin Portal
+
+When the user clicks Admin Portal, open a dedicated authenticated administration interface.
+
+Do not redirect the user to an empty dashboard or a generic homepage.
+
+Every admin menu item must open its respective management module.
+
+Implement proper nested navigation, breadcrumbs, search, back navigation, and direct URL access.
+
+---
+
+# 4. Global Pricing & Currency Architecture
+
+Implement country-based pricing.
+
+| Country | Currency |
+|---|---|
+| Pakistan | PKR (Rs.) |
+| United Kingdom | GBP (£) |
+| United States | USD ($) |
+| Germany | EUR (€) |
+| France | EUR (€) |
+| Saudi Arabia | SAR |
+| UAE | AED |
+| Canada | CAD |
+| Australia | AUD |
+
+Additional requirements:
+- Automatic country detection.
+- Manual country selection.
+- Live exchange-rate integration.
+- Country-specific price rules.
+- Local taxes and applicable fees.
+- Original and converted price display.
+- Transparent checkout.
+- Multi-currency transaction records.
+- Refunds in accordance with the original transaction and applicable payment rules.
+
+Never use fictional exchange rates for actual financial transactions.
+
+---
+
+# 5. Deals, Discounts & Banking Partnerships
+
+Build a complete partner discount system.
+
+Create:
+- Bank partner directory.
+- Bank-specific offers.
+- Debit and credit card offer eligibility.
+- Corporate discounts.
+- Promotional campaigns.
+- Discount coupons.
+- Cashback campaigns.
+- Partner-specific offers.
+- Merchant promotions.
+- Deal expiration management.
+
+Create an initial six-bank demonstration dataset, clearly marked as sample partnerships until actual agreements and integrations are verified.
+
+For every offer, display:
+- Bank or partner name.
+- Discount percentage or amount.
+- Eligible country.
+- Eligible card or payment type.
+- Minimum purchase.
+- Maximum discount.
+- Validity period.
+- Terms and conditions.
+- Redemption instructions.
+
+Do not claim an actual bank partnership without authorization and confirmation.
+
+---
+
+# 6. Live Tracking & Dispatch Management
+
+Create a dedicated Live Tracking module.
+
+Include:
+- Interactive maps.
+- Live driver location.
+- Booking location.
+- Pickup and drop-off points.
+- Route information.
+- Estimated arrival.
+- Driver assignment.
+- Delivery status.
+- Journey history.
+- Customer notifications.
+- Dispatch management.
+- Admin tracking dashboard.
+
+Use authorized location sharing and real-time location services.
+
+Provide simulated tracking only in clearly labelled demo mode.
+
+---
+
+# 7. Funds, Payments & Financial Dashboard
+
+Create separate financial interfaces for:
+
+**Customers**
+- Wallet balance.
+- Transactions.
+- Payment methods.
+- Refund requests.
+- Order invoices.
+- Payment history.
+
+**Sellers and service providers**
+- Earnings.
+- Pending payments.
+- Completed payments.
+- Commission deductions.
+- Withdrawals.
+- Revenue reports.
+- Settlement history.
+
+**Administrators**
+- Platform revenue.
+- Gross transaction value.
+- Commissions.
+- Refunds.
+- Payment failures.
+- Reconciliation.
+- Country-wise revenue.
+- Financial reports.
+- Suspicious transactions.
+
+Use secure payment gateways and verified server-side transaction processing.
+
+A demo wallet must never be confused with real withdrawable money.
+
+---
+
+# 8. Five-Minute Micro-Rentals
+
+Implement a configurable micro-rental engine.
+
+Example marketing concept: five-minute rentals starting around $1, depending on the item, country, provider, and availability.
+
+Include:
+- Rental duration selection.
+- Five-minute booking intervals where supported.
+- Automatic price calculation.
+- Rental start and end times.
+- Availability verification.
+- Deposit rules.
+- Late-return charges.
+- Cancellation policies.
+- Rental agreements.
+- Return confirmation.
+- Provider payouts.
+- Booking history.
+
+Do not hardcode $1 as a universal price. Each provider must be able to configure local pricing.
+
+---
+
+# 9. Admin Portal — Complete Management System
+
+Build a professional enterprise-level admin panel.
+
+### Admin dashboard
+
+Display:
+- Total users.
+- Verified users.
+- Active sellers.
+- Active providers.
+- Total listings.
+- Listings by category.
+- Active bookings.
+- Completed orders.
+- Pending requests.
+- Platform revenue.
+- Transactions.
+- Refunds.
+- Support tickets.
+- Active promotions.
+- Country-wise performance.
+
+### Management navigation
+
+1. Dashboard.
+2. Users.
+3. Sellers.
+4. Renters.
+5. Providers.
+6. Workers.
+7. All 13 categories.
+8. Listings.
+9. Products.
+10. Property.
+11. Vehicles.
+12. Bookings.
+13. Orders.
+14. Delivery and dispatch.
+15. Live tracking.
+16. Payments.
+17. Funds.
+18. Commissions.
+19. Refunds.
+20. Bank partnerships.
+21. Deals and coupons.
+22. Reviews and ratings.
+23. Help center.
+24. Support tickets.
+25. Countries and currencies.
+26. Tax configuration.
+27. Documents.
+28. Reports and analytics.
+29. Notifications.
+30. CMS and website content.
+31. Roles and permissions.
+32. Security and audit logs.
+33. System settings.
+
+### Admin CRUD functionality
+
+For every manageable entity, implement:
+
+- Add.
+- View.
+- Edit.
+- Update.
+- Delete.
+- Activate.
+- Deactivate.
+- Approve.
+- Reject.
+- Verify.
+- Search.
+- Filter.
+- Sort.
+- Export.
+- Import where appropriate.
+
+Use confirmation dialogs for destructive actions and maintain audit logs.
+
+---
+
+# 10. Complete Demo Data & Database Seeding
+
+Populate every category with realistic demonstration data.
+
+Target:
+
+- 523+ initial marketplace listings.
+- 13 populated verticals.
+- Multiple subcategories per vertical.
+- Multiple unique images per listing.
+- Detailed descriptions.
+- Individual pricing.
+- Country and currency information.
+- Availability.
+- Location.
+- Provider information.
+- Ratings and sample reviews.
+- Tags.
+- Booking options.
+- Relevant documentation.
+- Category-specific attributes.
+
+All demonstration records must be explicitly labelled as demo/sample data.
+
+Do not represent fictional businesses, reviews, bank partnerships, identities, or transactions as verified real-world records.
+
+### Image uniqueness requirements
+
+- Every listing must have a distinct image asset.
+- Never reuse one image across different listings.
+- Store unique image IDs and URLs.
+- Validate image availability.
+- Detect duplicate images.
+- Use category-specific imagery.
+- Provide image galleries for relevant listings.
+- Use fallback assets only when clearly appropriate and never reuse them as if they were unique listing photographs.
+
+---
+
+# 11. Mobile App Mode & Responsive Interface
+
+Create a complete mobile-first experience.
+
+The mobile interface should feel like a premium native application rather than a desktop website squeezed onto a phone.
+
+### Mobile requirements
+
+- App-style launcher icon.
+- Branded application logo.
+- Responsive mobile navigation.
+- Bottom navigation bar.
+- Mobile-friendly category grid.
+- Full-screen category pages.
+- Touch-friendly buttons.
+- Mobile search.
+- Filter drawer.
+- Mobile product cards.
+- Mobile checkout.
+- Mobile payment interface.
+- Live tracking map.
+- Notifications.
+- Account and wallet screens.
+- Admin mobile dashboard.
+
+Suggested bottom navigation:
+
+1. Home.
+2. Explore.
+3. Deals.
+4. Tracking.
+5. Profile.
+
+Provide a configurable Progressive Web App (PWA) experience with:
+- Installable app manifest.
+- App icons in appropriate sizes.
+- Splash screen.
+- Standalone display mode.
+- Service worker.
+- Offline fallback.
+- Secure HTTPS.
+- Push notifications where supported.
+
+Ensure mobile layouts work across Android, iOS, tablets, and desktop screens.
+
+---
+
+# 12. Backend & Technical Architecture
+
+Build this as a modular, API-driven platform.
+
+### Recommended technology stack
+
+| Layer | Recommended technology |
+|---|---|
+| Frontend | Next.js / React |
+| Language | TypeScript |
+| Styling | Tailwind CSS |
+| UI Components | Reusable component library |
+| Backend | Node.js / NestJS |
+| Database | PostgreSQL |
+| ORM | Prisma |
+| Cache | Redis |
+| Authentication | Secure OAuth / JWT sessions |
+| File storage | AWS S3 |
+| Real-time communication | WebSockets / Socket.IO |
+| Maps | Google Maps or Mapbox |
+| Payments | Country-supported payment gateways |
+| Search | PostgreSQL search / Elasticsearch |
+| Notifications | Email, push, and SMS integrations |
+| Deployment | AWS / Vercel |
+| Monitoring | Centralized logging and error monitoring |
+
+These are recommended architectural choices, not mandatory dependencies. Reuse existing infrastructure where appropriate.
+
+### Backend architecture
+
+Organize the backend into independent modules:
+
+```text
+backend/
+├── src/
+│   ├── auth/
+│   ├── users/
+│   ├── roles/
+│   ├── countries/
+│   ├── currencies/
+│   ├── marketplace/
+│   ├── categories/
+│   ├── property/
+│   ├── vehicles/
+│   ├── groceries/
+│   ├── food/
+│   ├── pharmacy/
+│   ├── fashion/
+│   ├── electronics/
+│   ├── equipment/
+│   ├── education/
+│   ├── workers/
+│   ├── logistics/
+│   ├── travel/
+│   ├── local-services/
+│   ├── listings/
+│   ├── bookings/
+│   ├── orders/
+│   ├── rentals/
+│   ├── tracking/
+│   ├── payments/
+│   ├── wallets/
+│   ├── commissions/
+│   ├── deals/
+│   ├── bank-partners/
+│   ├── ratings/
+│   ├── support/
+│   ├── documents/
+│   ├── notifications/
+│   ├── analytics/
+│   └── admin/
+├── prisma/
+│   ├── schema.prisma
+│   ├── migrations/
+│   └── seed.ts
+├── tests/
+└── package.json
+```
+
+### Database architecture
+
+Create relational database tables for:
+
+- Users.
+- Roles.
+- Permissions.
+- Countries.
+- Currencies.
+- Exchange rates.
+- Categories.
+- Subcategories.
+- Listings.
+- Listing images.
+- Product specifications.
+- Providers.
+- Sellers.
+- Bookings.
+- Orders.
+- Rental agreements.
+- Availability.
+- Locations.
+- Tracking events.
+- Payments.
+- Wallets.
+- Transactions.
+- Refunds.
+- Commissions.
+- Bank partners.
+- Promotions.
+- Coupons.
+- Reviews.
+- Support tickets.
+- Documents.
+- Notifications.
+- Audit logs.
+
+Use foreign keys, indexing, database constraints, and transactional operations to maintain data consistency.
+
+---
+
+# 13. API Architecture & Functionality
+
+Create REST API endpoints or equivalent modular API operations.
+
+Examples:
+
+```text
+/api/v1/auth
+/api/v1/users
+/api/v1/categories
+/api/v1/listings
+/api/v1/property
+/api/v1/vehicles
+/api/v1/products
+/api/v1/workers
+/api/v1/bookings
+/api/v1/orders
+/api/v1/rentals
+/api/v1/tracking
+/api/v1/currencies
+/api/v1/pricing
+/api/v1/payments
+/api/v1/wallets
+/api/v1/refunds
+/api/v1/deals
+/api/v1/partners
+/api/v1/reviews
+/api/v1/support
+/api/v1/documents
+/api/v1/admin
+/api/v1/analytics
+```
+
+Each API must have:
+- Input validation.
+- Authentication.
+- Authorization.
+- Proper response structures.
+- Error handling.
+- Logging.
+- Pagination.
+- Filtering.
+- Rate limiting.
+- Automated tests.
+
+All frontend screens must consume the appropriate APIs instead of relying on hardcoded display-only content.
+
+---
+
+# 14. User Roles & Access Control
+
+Implement dedicated portals for:
+
+**Customer**
+- Explore.
+- Buy.
+- Rent.
+- Book.
+- Track.
+- Pay.
+- Review.
+- Contact support.
+
+**Seller**
+- Create listings.
+- Manage products.
+- Update pricing.
+- Manage inventory.
+- Process orders.
+- View revenue.
+
+**Renter / Property Owner**
+- Publish rentals.
+- Manage availability.
+- Approve requests.
+- Manage agreements.
+- Track deposits and payments.
+
+**Service Provider / Worker**
+- Manage services.
+- Receive job requests.
+- Set availability.
+- Manage appointments.
+- Track earnings.
+
+**Driver / Delivery Partner**
+- Accept assignments.
+- View routes.
+- Update delivery status.
+- Manage completed deliveries.
+
+**Administrator**
+- Manage the complete platform.
+- Manage permissions.
+- Manage financial operations.
+- Moderate content.
+- View analytics.
+
+Never expose administrator operations to ordinary users.
+
+---
+
+# 15. Complete PDF Documentation Integration
+
+**Important: Existing PDF documentation is already available inside the project's codebase.**
+
+Before creating new documents:
+
+1. Inspect the complete existing project directory.
+2. Locate every existing PDF file.
+3. Extract and review the existing PDF content.
+4. Identify its existing sections, architecture, requirements, diagrams, and technical specifications.
+5. Preserve all useful existing information.
+6. Do not overwrite or discard the original documentation.
+
+### Update the existing PDF documentation
+
+Integrate the entire new project scope into the existing documentation, including:
+
+- Executive summary.
+- Product vision.
+- 13 verticals.
+- Detailed category specifications.
+- User journeys.
+- Functional requirements.
+- Non-functional requirements.
+- Frontend architecture.
+- Backend architecture.
+- Database ERD.
+- API documentation.
+- Authentication and authorization.
+- Currency and pricing engine.
+- Payment architecture.
+- Bank partner integrations.
+- Live tracking.
+- Rental engine.
+- Admin portal.
+- User roles.
+- Mobile PWA architecture.
+- Demo data specifications.
+- Security architecture.
+- Privacy requirements.
+- Testing strategy.
+- Deployment architecture.
+- Maintenance and monitoring.
+- Future scalability roadmap.
+
+Include diagrams, workflow illustrations, database relationships, API examples, and clear explanations.
+
+### Documentation deliverables
+
+Maintain:
+- Updated original project PDF.
+- Complete Software Requirements Specification (SRS).
+- Functional Specification Document (FSD).
+- Technical Architecture Document.
+- Database Documentation.
+- API Documentation.
+- Admin and User Guides.
+- QA and Testing Documentation.
+
+Export updated documents as PDF and keep editable source files where possible.
+
+Save updated documentation in an organized project documentation folder.
+
+---
+
+# 16. Testing & Quality Assurance
+
+Before declaring the project complete, perform end-to-end testing.
+
+Test scenarios:
+
+1. Homepage navigation.
+2. Opening all 13 verticals.
+3. Opening every subcategory.
+4. Opening individual listings.
+5. Searching and filtering.
+6. Country selection.
+7. Currency conversion.
+8. Price calculations.
+9. User registration and login.
+10. Seller listing creation.
+11. Booking and reservations.
+12. Rental calculations.
+13. Checkout.
+14. Payment success and failure.
+15. Refund processing.
+16. Live tracking.
+17. Deal redemption.
+18. Customer support.
+19. Admin CRUD operations.
+20. Mobile responsiveness.
+21. PDF downloads.
+22. Image uniqueness.
+23. Permissions and security.
+24. Database consistency.
+
+Include automated tests, integration tests, and realistic end-to-end test cases.
+
+Do not mark an unfinished integration as completed.
+
+---
+
+# 17. Final Design & User Experience
+
+Use a premium international marketplace design.
+
+Design requirements:
+- Modern enterprise-grade interface.
+- Professional typography.
+- Clean navigation.
+- Attractive category cards.
+- Unique category images.
+- Individual listing galleries.
+- Consistent spacing.
+- Responsive layouts.
+- Smooth transitions.
+- Accessible controls.
+- Clear pricing and tags.
+- Professional charts and dashboards.
+- Mobile-first interactions.
+- Consistent branding.
+
+Every category must feel purpose-built for its industry while maintaining one unified platform identity.
+
+---
+
+# 18. Final Acceptance Criteria
+
+The project is only considered complete when:
+
+- All 13 verticals are accessible.
+- Every category opens its own dedicated interface.
+- Every listing has detailed information.
+- All relevant buttons and actions work.
+- All 523+ demonstration listings are populated.
+- Each listing has a unique image.
+- Country-based currencies work correctly.
+- Pricing calculations are accurate.
+- Booking and rental workflows function.
+- Live tracking is connected or clearly labelled as demo.
+- Financial operations are properly implemented.
+- Deals and banking discounts are manageable.
+- Customer support is operational.
+- Admin CRUD functionality works.
+- Mobile app mode is installable.
+- User roles and permissions are enforced.
+- Backend APIs and database are connected.
+- Existing PDF documentation is updated and preserved.
+- Automated and manual QA checks pass.
+
+**MOST IMPORTANT DEVELOPMENT RULE:**
+
+Do not create 13 decorative category pages with identical layouts and placeholder information. Build 13 complete, independently functional business verticals with their own data models, category-specific attributes, unique images, workflows, pricing, management tools, and dedicated interfaces.
+
+When a user clicks any item, category, Explore button, financial option, tracking option, or Admin Portal, the correct interface must open with its relevant data and available actions.
+
+Build the complete ecosystem systematically, connect the frontend to the backend, populate the database, test every workflow, and deliver a working, documented, internationally scalable super app.

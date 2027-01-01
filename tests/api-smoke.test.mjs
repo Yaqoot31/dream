@@ -287,7 +287,36 @@ async function run() {
   const afterLogout = await json('/api/auth/me', { headers });
   assert.equal(afterLogout.res.status, 401);
 
-  console.log('All Rent Kr Super App v4 API, 525+ catalog, unique media, FX, deals, tracking, finance, reviews, support & security tests passed!');
+  // 9. Modular Monolith /api/v1/* vertical gateway verification
+  const v1Health = await json('/api/v1/health');
+  assert.equal(v1Health.res.status, 200);
+  assert.equal(v1Health.data.architecture, 'modular-monolith');
+  assert.equal(v1Health.data.verticals, 13);
+
+  const v1Arch = await json('/api/v1/architecture');
+  assert.equal(v1Arch.res.status, 200);
+  assert.equal(v1Arch.data.pattern, 'Modular Monolith');
+  assert.equal(v1Arch.data.verticalsCount, 13);
+
+  const v1Verticals = await json('/api/v1/verticals');
+  assert.equal(v1Verticals.res.status, 200);
+  assert.equal(v1Verticals.data.totalVerticals, 13);
+  for (const v of v1Verticals.data.verticals) {
+    assert.ok(v.slug && v.routePath.startsWith('/marketplace/'), `Invalid vertical metadata: ${v.slug}`);
+  }
+
+  const vehiclesCars = await json('/api/v1/verticals/vehicles/listings?subcategory=cars&limit=10');
+  assert.equal(vehiclesCars.res.status, 200);
+  assert.equal(vehiclesCars.data.verticalSlug, 'vehicles');
+  assert.ok(vehiclesCars.data.listings.length > 0, 'Vehicles -> Cars deep-link should return listings');
+  assert.ok(Array.isArray(vehiclesCars.data.listings[0].verticalSpecs) && vehiclesCars.data.listings[0].verticalSpecs.length >= 3);
+
+  const detailRes = await json(`/api/v1/listings/${encodeURIComponent(vehiclesCars.data.listings[0].id)}?vertical=vehicles`);
+  assert.equal(detailRes.res.status, 200);
+  assert.equal(detailRes.data.vertical.slug, 'vehicles');
+  assert.ok(detailRes.data.providerMetrics && Array.isArray(detailRes.data.listing.verticalSpecs));
+
+  console.log('All Rent Kr Super App v3.0 (Modular Monolith, 13 verticals, /api/v1, 525+ catalog, unique media, FX, deals, tracking, finance, reviews, support, PDF & security) tests passed!');
 }
 
 run().catch((err) => {

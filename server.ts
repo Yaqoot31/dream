@@ -25,6 +25,7 @@ import {
 } from './server/currency.ts';
 import { createRateLimiter } from './server/rateLimit.ts';
 import { mountV4Routes } from './server/routesV4.ts';
+import { mountV1Routes } from './server/routesV1.ts';
 import {
   computeContentHash,
   createListingImageAsset,
@@ -1715,6 +1716,14 @@ async function createApp() {
     allowedCategories: ALLOWED_CATEGORIES,
     allowedCurrencies: ALLOWED_CURRENCIES,
     isAdminRole,
+  });
+
+  // ---------------------------------------------------------------------------
+  // Modular Monolith v1 Gateway: 13 Dedicated Verticals & Architecture API
+  // ---------------------------------------------------------------------------
+  mountV1Routes(app, {
+    requireAuth,
+    allowedCategories: ALLOWED_CATEGORIES,
   });
 
   // ---------------------------------------------------------------------------

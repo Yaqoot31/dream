@@ -1,54 +1,27 @@
-# 03 — Database Schema & REST / WebSocket API Specification (v2)
+# 03 — Database Schema & API v1 Specification (v3.0)
 
-## 1. Core & Super App Tables (`backend-laravel/database/migrations/`)
+## 1. Core & Expanded Entities (Schema v4 — PostgreSQL Migration Ready)
 
-Migration `2027_01_01_000001_create_rentkr_schema.php` defines `users`, `roles`, `listings`, `bookings`, `wallet_transactions`, `messages`, `notifications`, `audit_logs`, and `system_settings`.
+- **Identity & Access**: `users` (8 roles, wallet, escrow, loyalty, verification/trust score), `roles` (11 permission flags), `audit_logs`, `fraud_alerts`.
+- **Marketplace & Media**: `listings` (525+ items across 13 categories, approximate privacy geo, micro-rental 5-min pricing, Rx flag), `image_assets` (544 unique content-addressed visual assets with uniqueness & audit checks).
+- **Commerce & Finance**: `bookings` & `orders` (both store immutable **locked snapshots**: `lockedCountryCode`, `lockedCurrency`, `lockedExchangeRate`, `lockedTaxPercent`, `lockedTaxAmountPkr`, `lockedFinalAmountInCurrency`), `wallet_transactions`, `withdrawal_requests`, `deals`, `promo_campaigns`, `bank_partners` (6 sample banks), `pos_devices` (zero raw PAN/CVV/PIN).
+- **Live Operations & Trust**: `dispatch_jobs`, `tracking_sessions` (consent-gated + `isDemoSimulation` flag + ping history), `direct_offers`, `broker_leads`, `reviews` (verified completed-booking-only with integrity hash), `support_tickets`, `legal_documents` & `legal_acceptances`, `country_profiles`, `fx_state`, `system_settings`.
 
-Migration `2027_01_01_000002_add_superapp_payments_and_ops.php` adds:
-- Extended `listings` columns (`sku`, `store_name`, `subcategory`, `modes`, `country`, `country_code`, `region`, `lat`, `lng`, `approximate_location_only`, `university`, `micro_rental_supported`, `micro_5min_price_pkr`, `requires_prescription`).
-- `bank_partners` — Participating banks, card networks, percent discounts, cashback, min spend, max discount, instalment months, eligible categories.
-- `pos_devices` — Registered store POS terminals (`terminal_serial`, `model`, `provider`, QR/contactless flags, status, transaction volume). **Zero raw card PAN, CVV, or PIN fields.**
-- `payment_orders` — Unified multi-item orders with server-computed subtotal, deposit, delivery fee, platform fee, bank discount, promo discount, cashback, and fulfillment status.
-- `direct_offers` — Buyer-vendor negotiation offers, counteroffers, and acceptance lifecycle.
-- `dispatch_jobs` — Taxi rides, food/grocery/medicine/package deliveries, and on-demand worker hiring jobs.
-- `broker_leads` — Broker/referral pipeline and commission calculations.
-- `promo_campaigns` — Time-limited discount codes and redemption caps.
-- `legal_documents` & `legal_acceptances` — Versioned policies with timestamped user acceptance.
+## 2. Modular Monolith API v1 Gateway (`/api/v1/*`)
 
-## 2. REST API Endpoints (Mirrored in `server.ts` & Laravel v1 Contract)
+- `GET /api/v1/health` — Service status, version, vertical/listing/asset counts, FX source.
+- `GET /api/v1/architecture` — Machine-readable Modular Monolith architecture map.
+- `GET /api/v1/verticals` — All 13 verticals with live approved listing counts, micro-rental counts, subcategories, and compliance flags.
+- `GET /api/v1/verticals/:slug` — Vertical metadata, country/city/subcategory facets, and featured listings.
+- `GET /api/v1/verticals/:slug/listings` — Paginated vertical search (`subcategory`, `city`, `country`, `mode`, `q`, `microRental`, `rxStatus`, `spec`, `sort`, `page`, `limit`, `countryCode`), enriched with `tags`, `bestDiscountPercent`, and `verticalSpecs`.
+- `GET /api/v1/listings/:id` — Full listing detail payload with vertical specs, provider metrics, verified reviews, and related items.
 
-### Public & Discovery
-- `GET /api/health` — Service status, schema version, counts (525 listings, 8 roles, bank/POS/promo counts).
-- `GET /api/listings` — Paginated search supporting `category`, `subcategory`, `country`, `city`, `university`, `mode`, `q`, `tryBeforeBuy`, `microRental`, `sort`, `page`, `limit`, `includeAll`.
-- `GET /api/banks`, `GET /api/pos`, `GET /api/promos`, `GET /api/legal`, `GET /api/settings/public`.
+## 3. Core Shared Service Endpoints (`/api/*`)
 
-### Auth, Profile & Wallet
-- `POST /api/auth/register` (supports `customer`, `vendor`, `broker`, `driver`, `worker` roles)
-- `POST /api/auth/login`, `POST /api/auth/logout`, `GET /api/auth/me`
-- `POST /api/auth/claim-admin` (one-time secure bootstrap; locks once claimed)
-- `POST /api/wallet/topup`, `GET /api/wallet/transactions`
-
-### Unified Cart Checkout, Offers & Bookings
-- `POST /api/payments/evaluate` — Server-authoritative cart pricing + auto bank discount + promo code calculation.
-- `POST /api/orders/checkout` — Atomic unified order placement (wallet/card_token/qr_pos/bank_transfer/cod sandbox).
-- `GET /api/orders` — Customer/admin order history.
-- `POST /api/bookings` — Single-listing booking supporting micro-rental `priceUnit` (`5min`–`month`), bank discount, promo code, `prescriptionNote`.
-- `GET/POST/PATCH /api/offers` — Direct offer negotiation (accept, reject, counter).
-
-### Operations, Brokers & Legal
-- `GET/POST/PATCH /api/dispatch` — Taxi, delivery & worker hiring hub.
-- `GET/POST /api/brokers/leads` — Broker referral deals and commission ledger.
-- `POST /api/legal/:id/accept` — Digital timestamped policy acceptance.
-
-### RBAC Admin Panel (`/api/admin/*`)
-- `GET /api/admin/overview`, `GET /api/admin/users`, `PATCH /api/admin/users/:id`
-- `GET /api/admin/roles`, `PATCH /api/admin/roles/:key`
-- `PATCH /api/admin/listings/:id`, `PATCH /api/admin/bookings/:id`
-- `POST/PATCH /api/admin/banks`, `POST/PATCH /api/admin/pos`, `POST/PATCH /api/admin/promos`
-- `GET /api/admin/audit-logs`, `PATCH /api/admin/settings`, `GET /api/admin/integrations`
-
-### Real-Time WebSocket Events (`/ws`)
-`booking:created`, `booking:updated`, `order:created`, `order:updated`, `offer:updated`, `dispatch:updated`, `pos:updated`, `bank:updated`, `listing:updated`, `message:new`, `notification:new`, `audit:new`.
-
-### Documentation
-- `GET /api/docs/list`, `GET /api/docs/file?name=...` (allowlisted + path-confined), `GET /api/docs/pdf`.
+- **Auth**: `POST /api/auth/{register,login,logout,claim-admin,verify-step}`, `GET /api/auth/{status,me}`
+- **Media**: `GET /api/media/:assetId.svg` (immutable `Cache-Control` + `ETag`/`304`), `GET /api/admin/images/{,audit}`, `PATCH /api/admin/images/:assetId`, `POST /api/admin/images/repair`
+- **Geo & FX**: `GET /api/geo/detect`, `GET /api/pricing/rates`, `POST /api/admin/fx/refresh`
+- **Checkout & Finance**: `POST /api/payments/evaluate`, `POST /api/orders/checkout`, `POST /api/bookings`, `GET /api/finance/summary`, `GET /api/finance/invoice/:ref`, `POST /api/finance/withdrawals`
+- **Deals, Tracking, Reviews, Support**: `GET /api/deals`, `GET /api/tracking`, `POST /api/tracking/:jobId/ping`, `PATCH /api/tracking/:jobId/consent`, `GET/POST /api/reviews`, `GET /api/support/kb`, `POST /api/support/assistant`, `GET/POST /api/support/tickets`
+- **Docs**: `GET /api/docs/manifest`, `GET /api/docs/file?name=...` (strict allowlist + path confinement), `GET /api/docs/pdf`
+- **WebSocket `/ws`**: `listing:*`, `booking:*`, `order:*`, `offer:*`, `dispatch:*`, `bank:updated`, `pos:updated`, `message:created`, `notification:created`, `audit:created`, `config:updated`.

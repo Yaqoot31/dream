@@ -14,7 +14,14 @@ import { AndroidExperience } from './components/AndroidExperience';
 import { MobilePresentationView } from './components/MobilePresentationView';
 import { AdminPanel } from './components/AdminPanel';
 import { DocsHub } from './components/DocsHub';
+import { VerticalDirectory } from './components/VerticalDirectory';
+import { VerticalExplorer } from './components/VerticalExplorer';
+import { ListingDetailPage } from './components/ListingDetailPage';
+import { PWAInstallButton } from './components/PWAInstallButton';
+import { OfflineIndicator } from './components/OfflineIndicator';
+import { MobileBottomNav } from './components/MobileBottomNav';
 import { apiRequest, setSessionToken } from './lib/api';
+import { pathForMode, useAppRoute } from './lib/router';
 import { useRealtime, type RealtimeMessage } from './lib/useRealtime';
 import {
   CURRENCY_RATES,
@@ -51,7 +58,9 @@ const NAV_MODES: Array<{ id: PlatformMode; label: string }> = [
 ];
 
 export default function App() {
-  const [mode, setMode] = useState<PlatformMode>('web');
+  const { route, navigate } = useAppRoute();
+  const mode = route.mode;
+  const setMode = useCallback((next: PlatformMode) => navigate(pathForMode(next)), [navigate]);
   const [dark, setDark] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [notifOpen, setNotifOpen] = useState(false);
@@ -288,6 +297,7 @@ export default function App() {
           </nav>
 
           <div className="flex items-center gap-2 shrink-0">
+            <PWAInstallButton compact />
             {countryProfiles.length > 0 && (
               <select
                 aria-label="Select country and currency"
@@ -430,8 +440,10 @@ export default function App() {
         </div>
       )}
 
+      <OfflineIndicator />
+
       {toast && (
-        <div className={`fixed bottom-5 right-5 z-50 px-4 py-2.5 rounded-xl shadow-lg text-xs font-semibold border ${
+        <div className={`fixed bottom-20 md:bottom-5 right-5 z-50 px-4 py-2.5 rounded-xl shadow-lg text-xs font-semibold border ${
           toast.tone === 'success'
             ? 'bg-emerald-600 text-white border-emerald-500'
             : toast.tone === 'error'
@@ -442,8 +454,43 @@ export default function App() {
         </div>
       )}
 
-      <main>
-        {mode === 'web' && (
+      <main className="pb-20 md:pb-0">
+        {mode === 'web' && route.marketplaceView === 'directory' && (
+          <VerticalDirectory
+            onOpenVertical={(slug, sub) => navigate(sub ? `/marketplace/${slug}/${sub}` : `/marketplace/${slug}`)}
+            onBackHome={() => navigate('/')}
+          />
+        )}
+
+        {mode === 'web' && route.marketplaceView === 'vertical' && route.verticalSlug && (
+          <VerticalExplorer
+            key={route.verticalSlug}
+            verticalSlug={route.verticalSlug}
+            subcategorySlug={route.subcategorySlug || 'all'}
+            countryCode={countryCode}
+            currency={currency}
+            rates={rates}
+            onNavigate={navigate}
+            onAddToCart={addToCart}
+            onOpenBookingSheet={setSelectedListing}
+          />
+        )}
+
+        {mode === 'web' && route.marketplaceView === 'listing' && route.verticalSlug && route.listingId && (
+          <ListingDetailPage
+            key={`${route.verticalSlug}-${route.listingId}`}
+            verticalSlug={route.verticalSlug}
+            listingId={route.listingId}
+            countryCode={countryCode}
+            currency={currency}
+            rates={rates}
+            onNavigate={navigate}
+            onAddToCart={addToCart}
+            onOpenBookingSheet={setSelectedListing}
+          />
+        )}
+
+        {mode === 'web' && route.marketplaceView === 'home' && (
           <WebAppView
             listings={listings}
             bookings={bookings}
@@ -463,6 +510,7 @@ export default function App() {
             onAddToCart={addToCart}
             onRequireAuth={() => openAuth('login')}
             onSwitchPlatform={setMode}
+            onNavigate={navigate}
             onRefreshData={() => { loadPublic(); loadUserScoped(user); }}
             onUserUpdated={setUser}
           />
@@ -609,6 +657,16 @@ export default function App() {
           loadUserScoped(updatedUser || user);
         }}
         onNotify={notify}
+      />
+
+      <MobileBottomNav
+        pathname={route.pathname}
+        onNavigate={navigate}
+        isSignedIn={Boolean(user)}
+        onProfileClick={() => {
+          if (user) navigate('/finance');
+          else openAuth('login');
+        }}
       />
     </div>
   );
